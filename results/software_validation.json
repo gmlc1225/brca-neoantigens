@@ -1,0 +1,20 @@
+{
+  "MixMHC2pred": {
+    "columns": 22,
+    "max_numeric_difference": 0.0,
+    "n_numeric_different": 0,
+    "rows": 500
+  },
+  "MixMHCpred": {
+    "columns": 12,
+    "max_numeric_difference": 0.0,
+    "n_numeric_different": 0,
+    "rows": 1000
+  },
+  "PRIME": {
+    "columns": 17,
+    "max_numeric_difference": 0.0,
+    "n_numeric_different": 0,
+    "rows": 146
+  }
+}

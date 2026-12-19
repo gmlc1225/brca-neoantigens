@@ -1,0 +1,32 @@
+{
+  "I": {
+    "comparisons": 2410910,
+    "distinct_mutant_sequences": 481145,
+    "exact_reference_sequences": 3489,
+    "excluded": 15,
+    "in_bounds": 482197,
+    "passed_pairs": 2094,
+    "passed_variants": 1984,
+    "scored_variants": 54179,
+    "shared_pairs": 14,
+    "shared_variants": 13
+  },
+  "II": {
+    "comparisons": 2389131,
+    "distinct_mutant_sequences": 795520,
+    "exact_reference_sequences": 1355,
+    "excluded": 28,
+    "in_bounds": 796405,
+    "passed_pairs": 947,
+    "passed_variants": 645,
+    "scored_variants": 54179,
+    "shared_pairs": 3,
+    "shared_variants": 2
+  },
+  "alleles": 54180,
+  "calls": 54814,
+  "cases": 965,
+  "expression_cells": 58536900,
+  "mutated_genes": 14579,
+  "paired_comparisons": 4800041
+}

@@ -1,0 +1,16 @@
+Sample	VariantID	GeneName	HGVSc	HGVSp	Consequence	GDC_FILTER	callers	Exclusion
+TCGA-A2-A0EV-01A	chr2:197402110:T:C	SF3B1	c.2098A>G	p.Lys700Glu	missense_variant	gdc_pon	muse;mutect2;varscan2	filter_or_caller_support
+TCGA-AN-A046-01A	chr11:108247072:G:A	ATM	c.1010G>A	p.Arg337His	missense_variant	gdc_pon	muse;varscan2	filter_or_caller_support
+TCGA-AN-A0XT-01A	chr2:25234373:C:T	DNMT3A	c.2645G>A	p.Arg882His	missense_variant	gdc_pon	muse;mutect2;varscan2	filter_or_caller_support
+TCGA-B6-A0RH-01A	chr16:1256345:C:G	TPSD1	c.65C>G	p.Pro22Arg	missense_variant	gdc_pon	mutect2;varscan2	filter_or_caller_support
+TCGA-B6-A0RP-01A	chr16:1256345:C:G	TPSD1	c.65C>G	p.Pro22Arg	missense_variant	gdc_pon	muse;varscan2	filter_or_caller_support
+TCGA-B6-A0WT-01A	chr2:197402110:T:C	SF3B1	c.2098A>G	p.Lys700Glu	missense_variant	gdc_pon	muse;mutect2;varscan2	filter_or_caller_support
+TCGA-BH-A0B1-01A	chr6:32330601:G:T	TSBP1	c.451-2C>A	NA	coding_sequence_variant	NA	muse;mutect2;varscan2	missing_missense_annotation
+TCGA-BH-A0DQ-01A	chr2:197402110:T:C	SF3B1	c.2098A>G	p.Lys700Glu	missense_variant	gdc_pon	muse;mutect2;varscan2	filter_or_caller_support
+TCGA-BH-A18T-01A	chr17:7676050:A:C	TP53	c.319T>G	p.Tyr107Asp	missense_variant	gdc_pon	muse;mutect2;varscan2	filter_or_caller_support
+TCGA-BH-A201-01A	chr2:197402110:T:C	SF3B1	c.2098A>G	p.Lys700Glu	missense_variant	gdc_pon	muse;mutect2;varscan2	filter_or_caller_support
+TCGA-C8-A26V-01A	chr2:197402110:T:C	SF3B1	c.2098A>G	p.Lys700Glu	missense_variant	gdc_pon	muse;mutect2;varscan2	filter_or_caller_support
+TCGA-E2-A15I-01A	chr10:46550439:T:G	GPRIN2	c.298A>C	p.Thr100Pro	missense_variant	gdc_pon	muse;mutect2;varscan2	filter_or_caller_support
+TCGA-E9-A1NI-01A	chr5:168561428:T:A	PANK3	c.901A>T	p.Ile301Phe	missense_variant	gdc_pon	muse;mutect2;varscan2	filter_or_caller_support
+TCGA-E9-A1R3-01A	chr2:197402757:T:C	SF3B1	c.1876A>G	p.Asn626Asp	missense_variant	gdc_pon	muse;mutect2;varscan2	filter_or_caller_support
+TCGA-EW-A1P5-01A	chr2:197402110:T:C	SF3B1	c.2098A>G	p.Lys700Glu	missense_variant	gdc_pon	muse;mutect2;varscan2	filter_or_caller_support

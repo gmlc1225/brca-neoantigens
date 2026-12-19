@@ -1,0 +1,15 @@
+{
+  "TPM_cells_verified": 58536900,
+  "depth_differs_from_ref_plus_alt": 13,
+  "distinct_transcripts": 14615,
+  "empty_GDC_FILTER": 54814,
+  "files_verified": 1932,
+  "five_percent_class_differs": 0,
+  "multiple_transcript_genes": 34,
+  "mutated_ids_with_nonunique_symbol": 22,
+  "normal_alt_blank": 51,
+  "raw_events": 88233,
+  "retained_events": 54814,
+  "shortlisted_events": 51,
+  "unknown_RNA_support": 54814
+}

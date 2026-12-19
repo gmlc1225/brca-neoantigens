@@ -1,0 +1,45 @@
+{
+  "I": {
+    "carriers": 47,
+    "genes": 9,
+    "pairs": 14,
+    "variants": 13
+  },
+  "II": {
+    "carriers": 4,
+    "genes": 2,
+    "pairs": 3,
+    "variants": 2
+  },
+  "burden": {
+    "all_calls": 54814,
+    "max": 3982,
+    "median": 27.0,
+    "min": 0,
+    "q1": 18.0,
+    "q3": 50.0,
+    "top10_calls": 13065
+  },
+  "combined": {
+    "distinct_cases": 51,
+    "distinct_events": 51,
+    "distinct_genes": 11,
+    "distinct_variants": 15,
+    "individual_pairs": 70,
+    "overlap_case_windows": 0
+  },
+  "gene_level": {
+    "median": 8.8916,
+    "overlap_top10": 0,
+    "q1": 0.64625,
+    "q3": 27.6111,
+    "variant_weighted_median": 7.8203,
+    "zero": 1255
+  },
+  "no_scorable_9_or_15": 1,
+  "singleton_variants": 53917,
+  "without_exact_class_I_training_pairs": {
+    "pairs": 12,
+    "variants": 11
+  }
+}

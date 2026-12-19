@@ -1,0 +1,14 @@
+Stage	Comparisons	Variants
+all	2389131	54179
+recurrent	11625	263
+all_presentation	18335	10286
+recurrent_presentation	72	45
+all_WTcontrast	1375	971
+recurrent_WTcontrast	3	2
+all_in_core	1290	897
+recurrent_in_core	3	2
+all_no_self_match	1285	895
+recurrent_no_self_match	3	2
+all_expression	947	645
+recurrent_expression	3	2
+recurrent_two_expressed	3	2

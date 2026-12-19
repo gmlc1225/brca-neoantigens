@@ -1,0 +1,10 @@
+Stage	N
+01_all_rows	88233
+02_somatic	88233
+03_missense	55149
+04_single_base	55147
+05_protein_coding	54829
+06_unflagged_multicaller	54815
+07_annotated	54814
+08_unique_sample_calls	54814
+09_unique_alleles	54180

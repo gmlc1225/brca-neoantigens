@@ -1,0 +1,28 @@
+{
+  "api": "https://api.gdc.cancer.gov/",
+  "queries": {
+    "dna": {
+      "fields": "file_id,file_name,data_type,experimental_strategy,analysis.workflow_type,analysis.workflow_version,platform,md5sum,file_size,cases.case_id,cases.submitter_id,cases.samples.submitter_id,cases.samples.sample_type,cases.samples.tissue_type,cases.samples.portions.analytes.aliquots.submitter_id",
+      "filters": "{\"op\":\"and\",\"content\":[{\"op\":\"in\",\"content\":{\"field\":\"cases.project.project_id\",\"value\":[\"TCGA-BRCA\"]}},{\"op\":\"in\",\"content\":{\"field\":\"data_type\",\"value\":[\"Masked Somatic Mutation\"]}},{\"op\":\"in\",\"content\":{\"field\":\"access\",\"value\":[\"open\"]}},{\"op\":\"in\",\"content\":{\"field\":\"experimental_strategy\",\"value\":[\"WXS\"]}},{\"op\":\"in\",\"content\":{\"field\":\"analysis.workflow_type\",\"value\":[\"Aliquot Ensemble Somatic Variant Merging and Masking\"]}}]}",
+      "size": 5000
+    },
+    "rna": {
+      "fields": "file_id,file_name,data_type,experimental_strategy,analysis.workflow_type,analysis.workflow_version,platform,md5sum,file_size,cases.case_id,cases.submitter_id,cases.samples.submitter_id,cases.samples.sample_type,cases.samples.tissue_type,cases.samples.portions.analytes.aliquots.submitter_id",
+      "filters": "{\"op\":\"and\",\"content\":[{\"op\":\"in\",\"content\":{\"field\":\"cases.project.project_id\",\"value\":[\"TCGA-BRCA\"]}},{\"op\":\"in\",\"content\":{\"field\":\"data_type\",\"value\":[\"Gene Expression Quantification\"]}},{\"op\":\"in\",\"content\":{\"field\":\"access\",\"value\":[\"open\"]}},{\"op\":\"in\",\"content\":{\"field\":\"experimental_strategy\",\"value\":[\"RNA-Seq\"]}},{\"op\":\"in\",\"content\":{\"field\":\"analysis.workflow_type\",\"value\":[\"STAR - Counts\"]}}]}",
+      "size": 5000
+    }
+  },
+  "status": {
+    "commit": "8f7c2a51ab0084b216ad1b62a3fae8b945439c53",
+    "data_release": "Data Release 46.0 - August 10, 2026",
+    "data_release_version": {
+      "major": 46,
+      "minor": 0,
+      "release_date": "2026-08-10"
+    },
+    "status": "OK",
+    "tag": "8.5.0",
+    "version": 1
+  },
+  "utc": "2026-12-12T09:03:24.433417+00:00"
+}

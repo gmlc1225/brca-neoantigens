@@ -1,0 +1,14 @@
+# Local environments and caches, including original data and predictor installations
+.venv/
+.affinity/
+.cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+.ipynb_checkpoints/
+.ruff_cache/
+.pytest_cache/
+
+# These outputs travel with the complete release archive
+/results/gene_by_sample_TPM.tsv.gz
+/results/predictions/

@@ -1,0 +1,7 @@
+name	sha256	url
+I.zip	3fdec184f1f5a6ee1f9acc817b2a6c9f1f1fa5e1be9bb8698124b0b7a93bb9ff	https://codeload.github.com/GfellerLab/MixMHCpred/zip/c29e4db17abe6266bfee72750efb713459540d18
+II.zip	629b62798c48e5b195b6a15b7c24e70cf8f362a453f02a4588e917915aa3eba9	https://github.com/GfellerLab/MixMHC2pred/releases/download/v2.0.2.2/MixMHC2pred-2.0.zip
+PRIME.zip	33a19df919cbc99488d0eaf80c4f77e20e43e8ffbf895b5c0961f6f05f86d5cd	https://codeload.github.com/GfellerLab/PRIME/zip/7b18d4e11042141e7102f7c69be2b0e03d138dab
+gencode.v36.pc_transcripts.fa.gz	94eda3faa839120ee12b97d846069f4c66eed4ef2f0b5be982581ba0bca4ce7a	https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/gencode.v36.pc_transcripts.fa.gz
+gencode.v36.pc_translations.fa.gz	65d9383d487e7ebf7b853b9b60d7bdd9ea4dbae2b22f7dd2e28130ecaeab84c0	https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/gencode.v36.pc_translations.fa.gz
+gencode.v36.annotation.gtf.gz	81359865bab048361cbeaf91c9441aac4c700b63978e6691d579d78bf2322d30	https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/gencode.v36.annotation.gtf.gz

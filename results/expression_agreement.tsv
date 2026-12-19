@@ -1,0 +1,13 @@
+Set	CohortGE1	CarrierMedianGE1	Variants	TotalVariants	Events
+all	0	0	13852	54180	13914
+all	0	1	1649	54180	1655
+all	1	0	2000	54180	2005
+all	1	1	36679	54180	37240
+recurrent	0	0	60	263	122
+recurrent	0	1	6	263	12
+recurrent	1	0	5	263	10
+recurrent	1	1	192	263	753
+singleton	0	0	13792	53917	13792
+singleton	0	1	1643	53917	1643
+singleton	1	0	1995	53917	1995
+singleton	1	1	36487	53917	36487

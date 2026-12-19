@@ -1,0 +1,16 @@
+{
+  "duplicate_symbols": 110,
+  "matrix_cells": 58536900,
+  "max_total": 1000000.0212999946,
+  "measured_genes": 60660,
+  "min_total": 999999.9761000044,
+  "missing_cells": 0,
+  "missing_event_TPM": 0,
+  "missing_mutated_genes": 0,
+  "missing_variant_medians": 0,
+  "mutated_genes": 14579,
+  "samples": 965,
+  "symbol_count": 59427,
+  "symbol_differences": 0,
+  "zero_cells": 27248048
+}

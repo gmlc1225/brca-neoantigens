@@ -1,0 +1,16 @@
+Stage	Comparisons	Variants
+all	2410910	54179
+recurrent	11715	263
+all_presentation	42435	27841
+recurrent_presentation	179	123
+all_WTcontrast	4629	4225
+recurrent_WTcontrast	26	24
+all_immunogenicity	3685	3420
+recurrent_immunogenicity	22	20
+all_affinity	3012	2856
+recurrent_affinity	19	17
+all_no_self_match	2994	2840
+recurrent_no_self_match	19	17
+all_expression	2094	1984
+recurrent_expression	15	14
+recurrent_two_expressed	14	13

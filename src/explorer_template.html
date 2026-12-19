@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Breast Tumour Peptide Explorer · TCGA-BRCA</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #000;
+  --paper: #fff;
+  --rule: #737d85;
+  --blue: #0072b2;
+  --header: #dceeff;
+  --orange: #b64a00;
+  --warm: #ffead6;
+  --gutter: clamp(.875rem, 3vw, 2.5rem);
+}
+* { box-sizing: border-box }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 1rem/1.5 "Times New Roman", Times, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
+}
+header, main, footer { margin-inline: auto; padding-inline: var(--gutter); max-width: 81rem }
+main { container: page / inline-size }
+header { padding-block: 1.2rem 1rem }
+h1, h2, h3, p, dl, dd, fieldset { margin: 0 }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance }
+h1 { font-size: 1.667rem; margin-block: .18rem .48rem }
+h2 { font-size: 1.333rem }
+h3 { font-size: 1.167rem; margin-block: .95rem .3rem }
+p { max-width: 80ch }
+header .scope { max-width: 110ch }
+a, a:visited { color: inherit }
+a, .link { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .17em }
+a:hover, .link:hover { text-decoration-thickness: .13em }
+button, select, input {
+  background: var(--paper); color: var(--ink); font: inherit; line-height: 1.25;
+  border: 1px solid var(--rule); border-radius: 2px;
+  padding: .45rem .68rem; min-height: 2.5rem; min-width: 0; max-width: 100%;
+}
+button, select { cursor: pointer }
+button:disabled { border-color: #a5a5a5; color: #595959; cursor: default }
+button:enabled:hover, select:hover, input:hover { border-color: var(--ink) }
+button:enabled:not(.link):hover { background: #eef6ff }
+button:active { border-color: var(--ink) }
+.link { background: transparent; border: 0; min-height: 1.75rem; text-align: left; padding: 0 }
+input::placeholder { color: #525252; opacity: 1 }
+input[type="search"], select { width: 100%; font-weight: 400 }
+:focus-visible {
+  outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--paper);
+}
+:focus { scroll-margin: 1.25rem }
+.skip:not(:focus), .sr {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.skip:focus { display: inline-block; margin: .75rem var(--gutter); padding: .3rem }
+[hidden], .print-only { display: none !important }
+.choices {
+  display: grid; align-items: end; gap: .8rem;
+  grid-template-columns: auto minmax(13rem, 1.05fr) minmax(14rem, 1.4fr) minmax(9rem,.78fr) minmax(7.4rem,.65fr) auto;
+  padding-block: .8rem 1rem; border-block: 1px solid var(--rule);
+}
+.choices label, .group-label { display: grid; gap: .28rem; font-weight: bold; min-width: 0 }
+.group-label { margin-bottom: .28rem }
+.seg { display: flex }
+.seg button { flex: 1 1 auto; border-radius: 0; padding-inline: .68rem }
+.seg button + button { margin-left: -1px }
+.seg button[aria-pressed="true"], #download:enabled {
+  font-weight: bold; background: var(--header); border-color: var(--blue);
+}
+.seg button[aria-pressed="true"] { box-shadow: inset 0 -3px var(--blue) }
+.seg button:focus-visible { position: relative; z-index: 2 }
+#download:enabled:hover { background: #c3e1ff; border-color: var(--ink) }
+.stats, .charthead, .pager, .detail-head, .detail-top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .55rem 1rem;
+}
+.stats { padding-block: .8rem }
+#counts { display: flex; gap: .2rem 1.15rem; flex-wrap: wrap; align-items: baseline }
+#counts b { font-size: 1.167rem }
+.grid {
+  display: grid; grid-template-columns: minmax(0,1.24fr) minmax(0,1fr);
+  align-items: start; gap: 2rem;
+}
+.grid > * { min-width: 0 }
+.charthead, .detail-head { min-height: 2.5rem; margin-bottom: .45rem }
+.charthead label { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .55rem }
+.charthead select { width: auto; padding-block: .28rem; min-height: 2.1rem }
+.table-note { margin-block: 0 .75rem }
+.scroll { overflow: auto; max-width: 100%; padding: 1px; margin: -1px }
+.scroll:focus-visible { outline-offset: -3px }
+table { border-collapse: collapse; width: 100%; line-height: 1.3; text-align: right }
+th, td { border: 1px solid var(--rule); padding: .48rem .54rem; vertical-align: middle }
+thead th { font-weight: bold; background: var(--header) }
+tbody th { text-align: left; font-weight: normal }
+tbody th, tbody td { background: var(--paper) }
+.pairs { white-space: nowrap; overflow-wrap: normal }
+.pairs :is(th,td):nth-child(-n+2), .sequences :is(th,td):nth-child(-n+2) { text-align: left }
+.pairs tbody tr { cursor: pointer }
+.pairs tbody tr:hover > * { background: #eff7ff }
+.pairs tbody tr[data-current="true"] > * { border-block: 2px solid var(--blue) }
+.pairs tbody tr[data-current="true"] > th { box-shadow: inset 4px 0 var(--blue) }
+.pairs button { min-height: 2rem; display: block }
+.pairs button[aria-current="true"] { font-weight: bold; text-decoration-thickness: .12em }
+.pairs button:focus-visible { outline-offset: 1px }
+.pairs tbody th { padding-block: .27rem; padding-left: .78rem }
+.start { display: block; font-size: .9375rem; line-height: 1.35 }
+.pager { padding-block: .68rem }
+.pager button { padding-inline: .9rem; min-height: 2.3rem }
+#noresults { margin-top: 1rem }
+.detail { container-type: inline-size }
+.detail-head { border-bottom: 1px solid var(--rule); padding-bottom: .45rem }
+.detail-top { gap: .25rem .7rem; align-items: baseline }
+.detail-top h2 { font-size: 1.333rem }
+.detail .status { font-weight: bold; padding-left: .62rem; border-left: 4px solid var(--blue) }
+.detail .outside { border-color: var(--orange) }
+.id { margin-block: .15rem .58rem }
+.sequences { table-layout: auto }
+.sequences th:first-child { width: 17% }
+.sequences th:last-child { width: 24% }
+.sequences thead th { white-space: nowrap; overflow-wrap: normal }
+.sequences tbody th { font-weight: bold }
+code { font-family: Courier, "Courier New", monospace; font-size: 1em; line-height: 1.4; overflow-wrap: anywhere }
+.sequences code { font-weight: bold; letter-spacing: .045em }
+mark { background: var(--header); color: inherit; border-bottom: 2px solid var(--blue) }
+.wild mark { background: var(--warm); border-bottom: 3px double var(--orange) }
+sub { line-height: 0 }
+.position { margin-block: .32rem .5rem }
+dl { display: grid; gap: .19rem .9rem; grid-template-columns: minmax(0,1fr) minmax(0,auto); line-height: 1.42 }
+dt, dd { min-width: 0 }
+dd { text-align: right }
+.note { margin-top: .72rem }
+.note.warn { padding-left: .7rem; border-left: 3px solid var(--orange) }
+.guide { margin-block: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--rule) }
+.guide p { margin-block: .78rem; max-width: 80ch }
+@media screen and (min-width: 65.01rem) {
+  .guide-body { display: grid; gap: 2rem; grid-template-columns: minmax(0,1.24fr) minmax(0,1fr) }
+}
+.note .reasons { display: block }
+.note .reasons::first-letter { text-transform: uppercase }
+footer { padding-bottom: 1.4rem; font-size: .9375rem }
+@media (max-width: 71rem) {
+  .choices { grid-template-columns: minmax(0,.9fr) minmax(0,1fr) minmax(0,1.2fr) }
+  .choices #reset { justify-self: stretch }
+  .grid { gap: 1.35rem }
+  .pairs :is(th,td) { padding-inline: .38rem }
+}
+@media (max-width: 65rem) {
+  .grid { grid-template-columns: minmax(0,1fr) }
+  .detail { max-width: 43rem }
+  .detail-head { border-top: 1px solid var(--rule); padding-block: .65rem }
+  .pairs :is(th,td) { padding-inline: .66rem }
+}
+@media (max-width: 48rem) {
+  .choices { grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+  .choices .wide { grid-column: 1 / -1 }
+  .choices #reset { grid-column: 1 / -1 }
+  .pairs :is(th,td) { padding-inline: .42rem }
+  .charthead label { justify-content: flex-start }
+}
+@media (max-width: 32rem) {
+  .choices { grid-template-columns: minmax(0,1fr); gap: .6rem }
+  .choices #reset { justify-self: stretch }
+  .pager { gap: .35rem }
+  .pager button { padding-inline: .6rem }
+  .stats { gap: .7rem }
+  .grid { gap: .65rem }
+  .charthead label, .charthead select { width: 100% }
+}
+@container (max-width: 25rem) {
+  dl { grid-template-columns: minmax(0,1fr) minmax(0,45%); gap: .42rem .55rem }
+  .sequences :is(th,td) { padding-inline: .32rem }
+  .sequences code { letter-spacing: 0 }
+}
+/* Respond to the actual reading width, including text-only enlargement. */
+@container page (max-width: 67rem) {
+  .choices { grid-template-columns: minmax(0,.9fr) minmax(0,1fr) minmax(0,1.2fr) }
+  .choices #reset { justify-self: stretch }
+}
+@container page (max-width: 61rem) {
+  .grid, .guide-body { grid-template-columns: minmax(0,1fr) }
+  .guide-body { gap: 0 }
+  .detail { max-width: 43rem }
+}
+@container page (max-width: 45rem) {
+  .choices { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .choices .wide, .choices #reset { grid-column: 1 / -1 }
+}
+@container page (max-width: 30rem) {
+  .choices { grid-template-columns: minmax(0,1fr) }
+  .charthead label, .charthead select { width: 100% }
+}
+@container page (max-width: 17.5rem) {
+  #scenario { display: block !important; margin-top: .8rem }
+  .seg { flex-wrap: wrap; gap: .38rem }
+  .seg button { min-width: 45%; margin: 0 }
+  .seg button + button { margin-left: 0 }
+}
+@container (max-width: 17.5rem) {
+  .sequences, .sequences tbody { display: block }
+  .sequences thead {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    clip-path: inset(50%); overflow: hidden;
+  }
+  .sequences tbody tr {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr);
+    border: 1px solid var(--rule);
+  }
+  .sequences tr + tr { margin-top: .52rem }
+  .sequences tbody :is(th,td) { border: 0; width: auto; min-width: 0; padding: .23rem .3rem }
+  .sequences tbody th:first-child, .sequences tbody td:last-child { background: var(--header); width: auto }
+  .sequences tbody td:last-child { border-left: 1px solid var(--rule) }
+  .sequences tbody td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; border-top: 1px solid var(--rule) }
+  dl { grid-template-columns: minmax(0,1fr); gap: .12rem }
+  dt { font-weight: bold }
+  dd { text-align: left; margin-bottom: .53rem }
+}
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight }
+  .seg button[aria-pressed="true"] { outline: 2px solid ButtonText; outline-offset: -4px }
+  .pairs tbody tr[data-current="true"] > * { border-block-color: Highlight }
+  .pairs button[aria-current="true"] { text-decoration-style: double }
+  mark { border-color: MarkText }
+}
+@page { size: letter portrait; margin: 1in }
+@media print {
+  header, main, footer { margin: 0; padding: 0; max-width: none }
+  .skip, .choices, .charthead label, #download, .pager button, #back, #scrollhint, .jump { display: none !important }
+  .print-only { display: block !important }
+  main { container-type: normal }
+  body { font-size: 12pt; line-height: 1.23 }
+  h1 { font-size: 20pt } h2 { font-size: 16pt } h3 { font-size: 14pt }
+  h1, h2, h3, .charthead, .table-note, .detail-head, .detail-top, .id { break-after: avoid }
+  .grid { display: block }
+  table { font-size: 10pt; print-color-adjust: exact }
+  .pairs :is(th,td), .pairs tbody th { padding: 3pt 4pt; white-space: normal; overflow-wrap: anywhere }
+  .pairs button { min-height: 0; text-decoration: none }
+  .start, footer { font-size: 10pt }
+  .scroll { overflow: visible }
+  .detail { container-type: normal; max-width: none; margin-top: 1rem }
+  .detail, .sequences, tr, dl, .note, .guide p { break-inside: avoid }
+  .stats { padding-block: .3rem }
+  a { color: var(--ink) }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#filters">Skip to filters</a>
+<a class="skip" href="#tableheading">Skip to peptide pairs</a>
+<a class="skip" href="#guide">How to read the screen</a>
+<header>
+  <p>TCGA-BRCA &nbsp; / &nbsp; Research internship under the supervision of Yi Shi</p>
+  <h1>Peptide Comparisons in Breast Tumours</h1>
+  <p class="scope">Inspect all 263 recurrent missense variants across 965 primary tumours. Each row compares a predicted mutant sequence with its wild type at the same position under a fixed HLA scenario. This analysis did not use patient-specific HLA genotypes.</p>
+</header>
+<main>
+<noscript>Use the recurrent TSV tables if your browser has JavaScript disabled.</noscript>
+<section id="filters" class="choices" aria-label="Filters" tabindex="-1">
+  <div role="group" aria-labelledby="class-label">
+    <span class="group-label" id="class-label">HLA class</span>
+    <div class="seg"><button id="ci" aria-pressed="true">Class I</button><button id="cii" aria-pressed="false">Class II</button></div>
+  </div>
+  <label>Show
+    <select id="view">
+      <option value="primary">Primary shortlist</option>
+      <option value="omit">Remove WT rank cutoff</option>
+      <option value="rank">High MT presentation</option>
+      <option value="all">All comparisons</option>
+    </select>
+  </label>
+  <label class="wide">Search variants or peptides
+    <input type="search" id="search" placeholder="PIK3CA, H1047L, sequence…" autocomplete="off" spellcheck="false" autocapitalize="off">
+  </label>
+  <label>HLA<select id="allele"></select></label>
+  <label>DNA carriers
+    <select id="carriers"><option value="2">At least 2</option><option value="3">At least 3</option><option value="5">At least 5</option><option value="10">At least 10</option></select>
+  </label>
+  <button id="reset">Reset</button>
+</section>
+<p class="print-only" id="scenario"></p>
+<div class="stats">
+  <div id="counts"></div>
+  <button id="download">Save filtered TSV</button>
+</div>
+<p id="updates" class="sr" role="status" aria-atomic="true"></p>
+<div class="grid">
+  <section aria-labelledby="tableheading">
+    <div class="charthead">
+      <h2 id="tableheading" tabindex="-1">Peptide Pairs</h2>
+      <label>Sort
+        <select id="order" aria-label="Sort comparisons">
+          <option value="frequency">Most carriers first</option>
+          <option value="rank">Lowest MT rank first</option>
+          <option value="gain">Largest rank gain first</option>
+        </select>
+      </label>
+    </div>
+    <p class="table-note" id="legend">Select a row to inspect its evidence. MT and WT give the mutant and wild-type presentation ranks. Lower ranks are more favourable. The TPM column gives median source-gene expression among DNA carriers, in transcripts per million. The same carriers can contribute to several rows.</p>
+    <a class="skip" href="#detailheading">Skip to pair evidence</a>
+    <p id="scrollhint" hidden>Scroll horizontally for more columns.</p>
+    <div class="scroll" id="scroller" role="region" aria-label="Peptide comparison table" tabindex="0">
+      <table class="pairs" aria-labelledby="tableheading" aria-describedby="legend">
+        <thead><tr>
+          <th scope="col">Variant / start</th><th scope="col">HLA</th><th scope="col">Carriers</th>
+          <th scope="col">MT (%)</th><th scope="col">WT (%)</th><th scope="col">TPM</th>
+        </tr></thead>
+        <tbody id="list"></tbody>
+      </table>
+    </div>
+    <p id="noresults" hidden>No matching pairs. Try “All comparisons” or clear the search.</p>
+    <nav class="pager" aria-label="Results pages">
+      <button id="prev">Previous</button><span id="page"></span><button id="next">Next</button>
+    </nav>
+  </section>
+  <section class="detail" aria-labelledby="detailheading" id="detail"></section>
+</div>
+<section class="guide" aria-labelledby="guide">
+<h2 id="guide" tabindex="-1">How to Read the Screen</h2>
+<div class="guide-body">
+<div>
+<p><strong>Class I.</strong> For 9-mers the primary screen requires a MixMHCpred 3.0 mutant rank ≤0.5%, WT rank &gt;2%, PRIME 2.1 mutant rank ≤0.5%, MHCflurry 2.3.0 predicted mutant IC<sub>50</sub> ≤500 nM and WT/MT IC<sub>50</sub> ≥2. Lower predicted IC<sub>50</sub> indicates stronger binding. PRIME uses the MixMHCpred rank as an input. The two predictions share information and cannot independently validate each other.</p>
+<p><strong>Class II.</strong> For 15-mers the primary screen requires a MixMHC2pred 2.0.2 mutant rank ≤1%, WT rank &gt;5% and the altered residue in the predicted mutant nine-residue core. MixMHC2pred averages scores and ranks separately. They can favour different peptide forms. The screen uses the ranks. This analysis produced no separate class II IC<sub>50</sub> or T-cell response estimate.</p>
+<p><strong>Both classes.</strong> Require no exact mutant match in the GENCODE v36 translation reference, a median ≥1 TPM among carriers and at least two carriers at ≥1 TPM. Bulk gene-level TPM cannot establish whether the mutant allele was expressed. The alternative without the WT rank cutoff preserves all other criteria. “High MT presentation” uses only the mutant presentation cutoff. All views are restricted to the primary panel and recurrent DNA variants.</p>
+</div>
+<div>
+<p><strong>Support checks.</strong> D and W denote the TCGA DNA analyte codes for DNA and whole-genome-amplified DNA, respectively. The two counts refer to carriers with ≥1 TPM. The stricter DNA count requires depth ≥20, ≥5 alternate reads and alternate fraction ≥5% among carriers with ≥1 TPM. For class I, the explorer flags exact MT or WT peptide matches for the same HLA in MHCflurry’s training table. The accompanying <code>affinity_overlap.tsv.gz</code> reports exact peptide matches with and without an allele restriction in both the training and model-selection tables. Unrestricted matches can include nonhuman MHC records. An unflagged comparison can still overlap those data. Related sequences were not assessed.</p>
+<p><strong>Interpretation.</strong> These are exploratory computational predictions. Actual presentation, T-cell recognition and clinical utility were not measured. Ranks are model-specific reference percentiles. Display values are rounded. Decisions and the TSV download use the stored precision.</p>
+</div>
+</div>
+</section>
+</main>
+<footer>Grace Li · Research intern &nbsp; / &nbsp; Public TCGA-BRCA data from NCI GDC, 12 December 2026 &nbsp; / &nbsp; GRCh38 · GENCODE v36 &nbsp; / &nbsp; Offline research view</footer>
+<script id="dataset" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const [variants,raw]=JSON.parse(by("dataset").textContent);
+const rows=raw.map(([i,hla,start,pos,wt,mt,wr,mr,wn,mn,fold,prime,core,self,pass,seen,lit,ws,ms,wp,wc],index)=>{
+ const v=variants[i];
+ return {v,hla,start,pos,wt,mt,wr,mr,wn,mn,fold,prime,core,self,pass,seen,lit,ws,ms,wp,wc,index,
+  key:[v.g,v.p,"p."+v.p,v.protein,v.id,v.c,v.tx,v.en,v.symbol,mt,wt,hla].join(" ").toUpperCase()};
+});
+const esc=x=>String(x).replace(/[&<>"']/g,v=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[v]));
+const number=(v,d=2)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const rank=(v,digits=3)=>v===0?"0":v<.001 && digits===3?"&lt;0.001":number(v,digits);
+// Give close pairs enough precision to preserve their order and nonzero gains.
+const tied=(a,b,digits)=>a!==b && number(a,digits)===number(b,digits);
+const rankDigits=r=>r.mr!==r.wr && (Math.abs(r.wr-r.mr)<.0005 || tied(r.mr,r.wr,3)) ? 6 : 3;
+const ratio=x=>{
+  // Keep the direction of the affinity change and the side of the twofold cutoff visible.
+  if (x!==1 && Math.abs(x-1)<.005) return number(x,6);
+  if (x>0 && (x<.005 || Math.abs(x-2)<.005)) return number(x,4);
+  return number(x);
+};
+const signed=(x,d)=>number(x,d).replace(/^-/, "−");
+const qty=v=>v.toLocaleString("en-US");
+const stripHLA=s=>s.replace(/^HLA-/,"");
+const fmtTPM=v=>v>0&&v<.01?"&lt;0.01":number(v);
+// Median TPM can have one more decimal place than its two source observations.
+const preciseTPM=v=>v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:5});
+// Keep filter identifiers separate from the wording shown to readers.
+const criterionText=r=>({
+ mtRank:"MT presentation rank ≤"+(r.mt.length===9?"0.5%":"1%"),
+ wtRank:"WT presentation rank >"+(r.mt.length===9?"2%":"5%"),
+ prime:"MT PRIME rank ≤0.5%",
+ affinity:"MT predicted IC50 ≤500 nM",
+ ratio:"WT/MT predicted IC50 ratio ≥2",
+ core:"substitution in the predicted MT core",
+ reference:"no exact mutant reference match",
+ median:"carrier median ≥1 TPM",
+ carriers:"at least two carriers at ≥1 TPM"
+});
+const checks=r=>{
+ const I=r.mt.length===9, fail=[];
+ if(r.mr>(I ? 0.5 : 1))fail.push("mtRank");
+ if(r.wr<=(I?2:5))fail.push("wtRank");
+ if(I && r.prime>.5)fail.push("prime");
+ if(I && r.mn>500)fail.push("affinity");
+ if(I && r.fold<2)fail.push("ratio");
+ if(!I && !(r.pos>=r.core && r.pos<=r.core+8))fail.push("core");
+ if(r.self)fail.push("reference");
+ if(r.v.tpm<1)fail.push("median");
+ if(r.v.ge<2)fail.push("carriers");
+ return fail;
+};
+for(const r of rows){
+ r.fail=checks(r);
+ if(Number(r.fail.length===0)!==r.pass)throw new Error("Filter inconsistency");
+}
+let len=9, page=0, visible=[], selected=null;
+const pageSize=10;
+const optionText=id=>Array.from(by(id).options).find(o=>o.value===by(id).value)?.textContent ?? "";
+
+function setClass(n) {
+  len=n;
+  by("ci").setAttribute("aria-pressed",String(n===9));
+  by("cii").setAttribute("aria-pressed",String(n===15));
+  const alleles=[...new Set(rows.filter(r=>r.mt.length===n).map(r=>r.hla))].sort();
+  by("allele").innerHTML='<option value="">All alleles</option>'+
+    alleles.map(a=>'<option value="'+esc(a)+'">'+esc(stripHLA(a))+'</option>').join("");
+  refresh();
+}
+
+function refresh() {
+  const mode=by("view").value, query=by("search").value.trim().toUpperCase();
+  const a=by("allele").value, minimum=Number(by("carriers").value);
+  visible=rows.filter(r=>r.mt.length===len && r.v.n>=minimum && (!a||a===r.hla) &&
+    (!query||r.key.includes(query)) &&
+    (mode==="primary"?r.pass===1:mode==="omit"?r.fail.every(x=>x==="wtRank"):
+      mode==="rank"?r.mr<=(len===9 ? 0.5 : 1):true));
+  const order=by("order").value;
+  visible.sort((a,b)=>(order==="frequency"?b.v.n-a.v.n:order==="gain"?(b.wr-b.mr)-(a.wr-a.mr):0)||
+    a.mr-b.mr||b.wr-a.wr||a.v.id.localeCompare(b.v.id)||a.hla.localeCompare(b.hla)||a.start-b.start);
+  const n=new Set(visible.map(r=>r.v.id)).size;
+  by("counts").innerHTML="<span><b>"+qty(n)+"</b> "+(n===1?"variant":"variants")+"</span> "+
+    "<span><b>"+qty(visible.length)+"</b> "+(visible.length===1?"pair":"pairs")+"</span> "+
+    "<span>"+len+" residues per peptide</span>";
+  by("scenario").textContent=["Class "+(len===9?"I":"II"),optionText("view"),optionText("allele"),
+    optionText("carriers")+" DNA carriers",optionText("order"),by("search").value.trim()].filter(Boolean).join(" · ");
+  by("download").disabled=!visible.length;
+  selectPage(0);
+}
+
+function measureTable() {
+  const box=by("scroller");
+  const overflow=box.scrollWidth>box.clientWidth+1;
+  by("scrollhint").hidden=!overflow;
+  box.setAttribute("tabindex",overflow?"0":"-1");
+}
+function selectPage(n,jump=false) {
+  page=n;
+  selected=visible[n*pageSize];
+  draw();
+  if(jump) by("tableheading").focus();
+}
+function announce() {
+  const pair=selected?[selected.v.g,selected.v.p,selected.hla,"start "+selected.start,
+      selected.pass?"primary hit":"did not pass primary criteria"].join(" "):"No matching pairs.";
+  by("updates").textContent=by("counts").textContent+". "+by("page").textContent+". "+pair;
+}
+function row(r,i) {
+  const name=r.v.g+" "+r.v.p;
+  const accessible="Inspect "+name+" start "+r.start+" "+r.hla;
+  const digits=rankDigits(r);
+  return '<tr data-row="'+i+'" data-current="'+(r===selected)+'">'+
+    '<th scope="row"><button class="link" aria-controls="detail" aria-current="'+(r===selected)+
+    '" aria-label="'+esc(accessible)+'">'+esc(name)+'</button><span class="start">Start '+r.start+
+    '</span></th><td>'+esc(stripHLA(r.hla))+'</td><td>'+r.v.n+'</td>'+
+    '<td>'+rank(r.mr,digits)+'</td><td>'+rank(r.wr,digits)+'</td><td>'+fmtTPM(r.v.tpm)+'</td></tr>';
+}
+function draw() {
+  by("noresults").hidden=visible.length>0;
+  by("scroller").hidden=!visible.length;
+  const start=page*pageSize, subset=visible.slice(start,start+pageSize);
+  const list=by("list");
+  list.innerHTML=subset.map(row).join("");
+  list.querySelectorAll("tr").forEach(el=>el.onclick=event=>{
+    selected=subset[Number(el.dataset.row)];
+    list.querySelectorAll("tr").forEach(tr=>{
+      tr.setAttribute("data-current",String(tr===el));
+      tr.querySelector("button").setAttribute("aria-current",String(tr===el));
+    });
+    detail();
+    announce();
+    const below=by("detail").getBoundingClientRect?.().top>by("tableheading").getBoundingClientRect?.().bottom;
+    if (below || matchMedia("(max-width:65rem)").matches || event.detail===0) {
+      const heading=by("detailheading");
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:"start"});
+    } else {
+      const top=by("detailheading").getBoundingClientRect?.().top;
+      if (top<0) by("detailheading").scrollIntoView({block:"start"});
+    }
+  });
+  by("prev").disabled=page===0;
+  by("next").disabled=start+pageSize>=visible.length;
+  by("page").textContent=visible.length?
+    (qty(start+1)+"–"+qty(start+subset.length)+" of "+qty(visible.length)):"0 pairs";
+  detail();
+  measureTable();
+  announce();
+}
+
+function detail() {
+  const r=selected;
+  if (!r) {
+    by("detail").innerHTML='<h2 id="detailheading" tabindex="-1">Pair Evidence</h2>'+
+      '<p>Choose a matching comparison to view its sequences and numerical support.</p>';
+    return;
+  }
+  const v=r.v, j=r.pos-1, digits=rankDigits(r);
+  const sequence=(side,s,value)=>{
+    const marked=esc(s.slice(0,j))+"<mark>"+esc(s[j])+"</mark>"+esc(s.slice(j+1));
+    return '<tr role="row" class="'+(side==="WT"?"wild":"mutant")+'"><th scope="row">'+side+
+      '</th><td><code aria-hidden="true">'+marked+'</code><span class="sr">'+esc(s.split("").join(" "))+
+      (side==="WT"?", reference residue ":", mutant residue ")+esc(s[j])+' at position '+r.pos+'</span></td><td>'+rank(value,digits)+'%</td></tr>';
+  };
+  const line=(a,b)=>"<dt>"+a+"</dt><dd>"+b+"</dd>";
+  let html='<div class="detail-head"><h2 id="detailheading" tabindex="-1">'+esc(v.g+" "+v.p)+
+    '</h2><button id="back" class="link">Back to selected row</button></div>'+
+    '<div class="detail-top"><strong>'+esc(r.hla)+'</strong><span class="status'+(r.pass?"":" outside")+'">'+
+    (r.pass?"Primary hit":"Did not pass primary criteria")+'</span></div>';
+  html+='<p class="id">'+esc(v.id+" · "+v.c)+"<br>"+esc(v.tx+" · "+v.en)+'</p>';
+  html+='<table class="sequences" role="table" aria-label="Matched peptide presentation ranks">'+
+    '<thead role="rowgroup"><tr role="row"><th scope="col">Form</th><th scope="col">Peptide</th><th scope="col">Rank</th></tr></thead>'+
+    '<tbody role="rowgroup">'+sequence("MT",r.mt,r.mr)+sequence("WT",r.wt,r.wr)+'</tbody></table>';
+  html+='<p class="position">Protein start '+r.start+" · altered residue "+r.pos+" of "+len+"</p>";
+  if(r.fail.length){
+    const labels=criterionText(r);
+    html+='<p class="note warn"><strong>Unmet primary criteria</strong><span class="reasons">'+
+      esc(r.fail.map(key=>labels[key]).join(", "))+".</span></p>";
+  }
+  const gain=r.wr-r.mr;
+  const scoreDP=tied(r.ms,r.ws,3)?6:3;
+  html+='<h3>Predicted Evidence</h3><dl>'+
+    line("Rank gain, percentage points",signed(gain,Math.abs(gain)<.0005 && gain!==0?6:3))+
+    line("Raw MT / WT scores",signed(r.ms,scoreDP)+" / "+signed(r.ws,scoreDP));
+  if(len===9) {
+    const nmDP=tied(r.mn,r.wn,1)?4:1;
+    const primeDP=tied(r.prime,r.wp,3)?6:3;
+    html+=line("MT / WT IC<sub>50</sub>, nM",number(r.mn,nmDP)+" / "+number(r.wn,nmDP))+
+      line("WT / MT IC<sub>50</sub>",ratio(r.fold)+"×")+
+      line("PRIME rank, MT / WT",rank(r.prime,primeDP)+"% / "+rank(r.wp,primeDP)+"%");
+  } else {
+    html+=line("MT core","<code>"+esc(r.mt.slice(r.core-1,r.core+8))+"</code>")+
+      line("WT core","<code>"+esc(r.wt.slice(r.wc-1,r.wc+8))+"</code>")+
+      line("MT core in peptide",r.core+"–"+(r.core+8));
+  }
+  html+=line("Exact mutant reference match",r.self?"Yes":"No")+"</dl>";
+  html+='<h3>DNA and Gene Expression</h3><dl>'+
+    line("DNA carriers",v.n+" / 965")+
+    line("Carriers at ≥1 TPM",v.ge+" / "+v.n)+
+    line("Carrier median TPM",preciseTPM(v.tpm))+
+    line("Carrier range, TPM",preciseTPM(v.lo)+"–"+preciseTPM(v.hi))+
+    line("Cohort median TPM",preciseTPM(v.baseline))+
+    line("Stricter DNA and RNA support",v.supported+" / "+v.n)+
+    line("D / W carriers at ≥1 TPM","D "+v.nda+" · W "+v.nwa)+
+    line("GDC canonical flag",v.canonical?"Yes":"No")+"</dl>";
+  if(r.pass && v.nda<2) html+='<p class="note warn">Fewer than two carriers with D-coded DNA remain at ≥1 TPM when whole-genome-amplified DNA is set aside.</p>';
+  if(r.seen) html+='<p class="note warn">This peptide pair has an exact MT or WT match for the same HLA in the MHCflurry training table.</p>';
+  if(r.lit) {
+    const title=r.lit==="PMC9609887"?"Prior computational prediction":"Published experimental example";
+    html+='<p class="note"><a target="_blank" rel="noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/'+
+      esc(r.lit)+'/">'+title+'<span class="sr"> (opens in a new tab)</span></a> · '+esc(r.lit)+"</p>";
+  }
+  html+='<p class="note">This analysis did not determine carriers’ HLA genotypes or measure mutant-allele expression. A model score alone cannot establish T-cell recognition.</p>';
+  by("detail").innerHTML=html;
+  by("back").onclick=()=>{
+    const current=by("list").querySelector('button[aria-current="true"]');
+    if(current) {
+      current.focus({preventScroll:true});
+      current.scrollIntoView({block:"center",inline:"nearest"});
+    }
+  };
+}
+by("ci").onclick=()=>{if(len!==9)setClass(9)};
+by("cii").onclick=()=>{if(len!==15)setClass(15)};
+by("search").oninput=refresh;
+for(const field of ["view","allele","carriers","order"])by(field).onchange=refresh;
+by("prev").onclick=()=>selectPage(page-1,true);
+by("next").onclick=()=>selectPage(page+1,true);
+by("reset").onclick=()=>{
+  by("search").value="";
+  by("view").value="primary";
+  by("carriers").value="2";
+  by("order").value="frequency";
+  setClass(9);
+};
+if(typeof ResizeObserver!=="undefined")new ResizeObserver(measureTable).observe(by("scroller"));
+window.addEventListener("resize",measureTable);
+by("download").onclick=()=>{
+ const h="VariantID GeneName ProteinChange ReferenceTranscript ReferenceProtein HLA Start MutPos WT MT Carriers CarriersGE1 CarrierMedianTPM GeneLevelTPM WTRank MTRank WTScore MTScore WTnM MTnM Fold WTPrimeRank MTPrimeRank WTCoreStart MTCoreStart ReferenceMatch ExactTrainingPair SharedScreen".split(" ");
+ const body=[h.join("\t"),...visible.map(r=>[r.v.id,r.v.g,"p."+r.v.p,r.v.tx,r.v.en,r.hla,r.start,r.pos,r.wt,r.mt,r.v.n,r.v.ge,r.v.tpm,r.v.baseline,r.wr,r.mr,r.ws,r.ms,r.wn,r.mn,r.fold,r.wp,r.prime,r.wc,r.core,r.self,r.seen,r.pass].map(v=>v??"NA").join("\t"))].join("\n")+"\n";
+ const url=URL.createObjectURL(new Blob([body],{type:"text/tab-separated-values;charset=utf-8"}));
+ const link=document.createElement("a");link.download="brca-"+len+"mer-"+by("view").value+".tsv";link.href=url;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+setClass(9);
+</script>
+</body>
+</html>

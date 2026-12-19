@@ -1,0 +1,13 @@
+Subset	Class	Tumours	Calls	RecurrentVariants	PassingPairs	PassingVariants	RetainedPrimary	PrimaryWithTwo	AddedIDs	DroppedIDs
+full	I	965	54814	263	14	13	13	13	-	-
+full	II	965	54814	263	3	2	2	2	-	-
+same_portion	I	963	54734	262	14	13	13	13	-	-
+same_portion	II	963	54734	262	3	2	2	2	-	-
+modal_RNA	I	958	54649	261	14	13	13	13	-	-
+modal_RNA	II	958	54649	261	3	2	2	2	-	-
+outside_top_burden	I	955	41749	192	14	13	13	13	-	-
+outside_top_burden	II	955	41749	192	2	1	1	1	-	chr9:85589630:G:A
+D_only	I	754	39386	173	10	9	9	9	-	chr16:68810236:G:A,chr17:3753372:G:A,chr17:7674250:C:T,chr7:66092601:C:G
+D_only	II	754	39386	173	0	0	0	0	-	chr12:114680977:G:A,chr9:85589630:G:A
+W_only	I	211	15428	39	5	4	4	4	-	chr14:37592035:G:A,chr17:3753372:G:A,chr17:7674250:C:A,chr17:7674935:C:A,chr2:61492337:C:T,chr3:179234287:A:T,chr6:75183958:G:A,chr7:55143404:G:A,chr7:66092601:C:G
+W_only	II	211	15428	39	0	0	0	0	-	chr12:114680977:G:A,chr9:85589630:G:A

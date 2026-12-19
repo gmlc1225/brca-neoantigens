@@ -1,0 +1,13 @@
+{
+  "I": {
+    "expected_with_two": 9.246122265842368,
+    "variants": 13
+  },
+  "II": {
+    "expected_with_two": 1.2206522907574227,
+    "probability_neither_retains_two": 0.15141234532537257,
+    "variants": 2
+  },
+  "N": 965,
+  "SubsetSize": 754
+}
